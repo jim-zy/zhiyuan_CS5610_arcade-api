@@ -5,6 +5,13 @@ import { HTTPException } from 'hono/http-exception';
 import { ensureIndexes } from './db/db.js';
 import authRoutes from './routes/auth.route.js';
 import { gameRoutes } from './routes/games.route.js';
+import { roomsRoutes } from './routes/rooms.route.js';
+import { internalRoutes } from './routes/internal.route.js';
+
+if (!process.env.SERVICE_SECRET || !process.env.TICKET_SECRET) {
+    console.error('Missing required environment variables');
+    process.exit(1);
+}
 
 const app = new Hono();
 await ensureIndexes();
@@ -17,6 +24,10 @@ app.get('/api/health', (c) => {
 app.route('/api/auth', authRoutes);
 
 app.route('/api/games', gameRoutes);
+
+app.route('/api/rooms', roomsRoutes);
+app.route('/api/internal', internalRoutes);
+
 
 app.onError((err, c) => {
     if (err instanceof HTTPException) return c.json({ error: err.message || "Request failed" }, err.status);

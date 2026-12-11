@@ -21,7 +21,7 @@
   "homepage": "https://github.com/jim-zy/zhiyuan_CS5610_arcade-api#readme",
   "dependencies": {
     "@hono/node-server": "^2.1.8",
-    "@peacestay/arcade-core": "^0.3.0",
+    "@peacestay/arcade-core": "^0.4.0",
     "bcrypt": "^6.0.0",
     "hono": "^4.13.18",
     "mongodb": "^7.9.0"
